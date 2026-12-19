@@ -44,16 +44,19 @@ jobs:
         with:
           name: app-debug
           path: app/build/outputs/apk/debug/*.apk
+          retention-days: 3
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: failure()
         with:
           name: test-results
           path: app/build/test-results/testDebugUnitTest/
+          retention-days: 3
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
           name: room-schemas
           path: app/schemas/
+          retention-days: 3
 
   gitleaks:
     runs-on: ubuntu-latest
@@ -65,3 +68,5 @@ jobs:
       - uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # The SARIF report adds nothing the job log lacks; skip its artifact.
+          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: false
